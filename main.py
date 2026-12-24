@@ -3,12 +3,13 @@ Audio Visualizer (Modular Suite for PyQt6).
 Entry point of the application.
 """
 
-import sys
 import os
+import sys
 from pathlib import Path
+
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QColor, QFont, QIcon, QPalette
 from PyQt6.QtWidgets import QApplication
-from PyQt6.QtGui import QIcon, QFont, QColor, QPalette
 
 if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys._MEIPASS)
@@ -19,9 +20,9 @@ sys.path.insert(0, str(BASE_DIR))
 
 import ctypes
 
-from core.config_manager import load_config
 from core.audio_capture import AudioSource
 from core.audio_worker import AudioWorker
+from core.config_manager import load_config
 from gui.main_window import MainWindow
 
 ICON_ICO = BASE_DIR / "assets" / "icon.ico"
@@ -39,7 +40,7 @@ def create_app():
 
     # Enable High DPI scaling
     os.environ["QT_ENABLE_HIGHDPI_SCALING"] = "1"
-    
+
     app = QApplication(sys.argv)
     app.setApplicationName("Audio Visualizer")
     app.setOrganizationName("Logovo-Dushnil")
